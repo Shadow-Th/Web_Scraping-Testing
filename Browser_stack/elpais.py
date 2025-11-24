@@ -69,7 +69,6 @@ def scrape_elpais(driver):
             title_en = GoogleTranslator(source='auto', target='en').translate(title_es)
             print(f"Title (EN): {title_en}")
             scraped_data.append(title_en)
-
         return scraped_data
     except Exception as e:
         print(f"An error occurred: {e}")
@@ -81,14 +80,17 @@ def analyze_headers(titles_en):
         clean_title = ''.join(e for e in title if e.isalnum() or e.isspace()).lower()
         words = clean_title.split()
         all_words.extend(words)
-
     word_counts = Counter(all_words)
-    
     found = False
     for word, count in word_counts.items():
         if count > 2:
             print(f"Word: '{word}' | Count: {count}")
             found = True
-    
     if not found:
         print("No words repeated more than twice.")
+
+if __name__ == "__main__":
+    driver = setup_driver(local=True)
+    translated_titles = scrape_elpais(driver)
+    analyze_headers(translated_titles)
+    driver.quit()
